@@ -20,15 +20,12 @@ class SearchEngine {
     std::unordered_map<std::string, TermFreq> allDocTermFreq;
     std::unordered_map<std::string, int> termInDocCount;
 
-    void parseAndPersistToDatabase();
+    void parseAllDocAndGetTermFreq();
     std::string parseFile(const std::string &filePath);
     std::string collectText(const pugi::xml_node &node);
+    void makeLowercase(std::string &term);
 
     TermFreq getTermFreq(std::string &content);
     double getTermInverseDocumentFreq(const std::string &term);
     double calculateTFIDF(const std::string &term, const std::string &path);
-
-    void saveToDatabase();
-
-    bool isAlphanumeric(const std::string &text) const;
 };

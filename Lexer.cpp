@@ -5,12 +5,14 @@
 Lexer::Lexer(std::string &content) : content(content) {
     this->start = 0;
     this->currentPos = 0;
+
     this->terms = {};
+    this->terms.reserve(content.size() / 2);
 }
 
 void Lexer::scanNumber() {
     while (isNumber(peek())) currentPos++;
-    if (peek() == '.') {
+    if (peek() == '.' && this->isNumber(peekNext())) {
         currentPos++;
         while (isNumber(peek())) currentPos++;
     }
@@ -36,6 +38,11 @@ char Lexer::peek() {
     return this->content[currentPos];
 }
 
+char Lexer::peekNext() {
+    if (this->isAtEOF()) return '\0';
+    return this->content[currentPos + 1];
+}
+
 bool Lexer::isNumber(const char &c) {
     if (c >= '0' && c <= '9') return true;
     return false;
@@ -51,15 +58,19 @@ std::vector<std::string> Lexer::process() {
         this->start = this->currentPos;
         char c = content[this->currentPos++];
         switch (c) {
+            // Remove spaces
             case ' ':
             case '\n':
             case '\r':
             case '\t':
                 break;
+            // Remove common punctuations
             case '.':
-            case '!':
+            case '/':
+            case ',':
+            case ';':
                 break;
-            default:
+            default: {
                 if (isNumber(c)) {
                     scanNumber();
                     break;
@@ -69,6 +80,7 @@ std::vector<std::string> Lexer::process() {
                     scanWord();
                     break;
                 }
+            }
         }
     }
 

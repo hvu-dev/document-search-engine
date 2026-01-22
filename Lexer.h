@@ -17,6 +17,7 @@ class Lexer {
     void scanWord();
 
     char peek();
+    char peekNext();
     bool isAtEOF();
     bool isNumber(const char &c);
     bool isAlphabet(const char &c);
